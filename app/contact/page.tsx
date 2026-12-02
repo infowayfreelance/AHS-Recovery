@@ -8,20 +8,20 @@ import ContactFAQ, { faqs } from "@/components/ContactFAQ"
 import { siteConfig } from "@/lib/site-config"
 import { buildMetadata } from "@/lib/seo"
 
-export const metadata = buildMetadata({
-  title: "Contact AHS Recovery | Vehicle Recovery Ilford",
+export const metadata = { ...buildMetadata({
+  title: "Contact AHS Recovery | Car & Van Recovery Ilford",
   description:
-    "Contact AHS Recovery in Ilford, Essex for vehicle recovery, breakdown assistance and nationwide transport. Call or request recovery via WhatsApp.",
+    "Need car or van recovery in Ilford or across Essex? Call or WhatsApp AHS Recovery on 07883 546955 with your location, vehicle and destination.",
   path: "/contact",
   ogDescription:
-    "Contact AHS Recovery in Ilford, Essex for breakdown assistance, vehicle recovery and nationwide transportation. Call or send your recovery request via WhatsApp.",
+    "Need car or van recovery in Ilford or across Essex? Call or WhatsApp AHS Recovery on 07883 546955 with your location, vehicle and destination.",
   ogImage: {
     url: `${siteConfig.siteUrl}/images/contact-og-image.jpg`,
     width: 1200,
     height: 630,
     alt: "AHS Recovery tow truck transporting a vehicle in the UK",
   },
-})
+}), title: { absolute: "Contact AHS Recovery | Car & Van Recovery Ilford" } }
 
 export default function ContactPage() {
   const breadcrumbSchema = {
@@ -34,28 +34,37 @@ export default function ContactPage() {
   }
 
   const contactPageSchema = {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    name: "Contact AHS Recovery",
-    url: `${siteConfig.siteUrl}/contact`,
-    inLanguage: "en-GB",
-    description:
-      "Contact AHS Recovery in Ilford, Essex for vehicle recovery, breakdown assistance, accident recovery and nationwide vehicle transportation.",
-    about: { "@id": `${siteConfig.siteUrl}/#business` },
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        contactType: "customer service",
-        telephone: siteConfig.phoneTel,
-        areaServed: "GB",
-        availableLanguage: "en-GB",
-      },
-    ],
-  }
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "@id": "https://ahsrecovery.co.uk/contact#webpage",
+  "name": "Contact AHS Recovery",
+  "url": "https://ahsrecovery.co.uk/contact",
+  "inLanguage": "en-GB",
+  "description": "Contact AHS Recovery in Ilford, Essex for car and van recovery, breakdown assistance, accident recovery and vehicle transportation. Call or WhatsApp 07883 546955.",
+  "isPartOf": {
+    "@id": "https://ahsrecovery.co.uk/#website"
+  },
+  "about": {
+    "@id": "https://ahsrecovery.co.uk/#business"
+  },
+  "mainEntity": {
+    "@id": "https://ahsrecovery.co.uk/#business"
+  },
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "telephone": "+447883546955",
+      "areaServed": "GB",
+      "availableLanguage": "en-GB"
+    }
+  ]
+}
 
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": "https://ahsrecovery.co.uk/contact#faq",
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
@@ -70,6 +79,7 @@ export default function ContactPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <ContactHero />
+      <section className="bg-white py-10"><div className="px-6 md:px-20 lg:px-40 max-w-[1400px] mx-auto"><div className="max-w-3xl mx-auto space-y-4"><h2 className="text-3xl md:text-4xl font-black text-slate-900 mt-4 mb-6 leading-tight">Are You Somewhere Safe?</h2><p className="text-slate-600 leading-relaxed">If you&apos;ve broken down or had a collision, get yourself and any passengers away from the traffic before you call. On a motorway or a busy road, follow the <Link href="https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287" className="text-primary font-medium hover:underline" target="_blank" rel="noopener">Highway Code breakdown rules (275 to 287)</Link>. If anyone is hurt, or the vehicle is causing a danger on the road, call 999 first.</p></div></div></section>
       <ContactInfo />
 
       <section className="bg-white py-20 md:py-28">
@@ -120,6 +130,9 @@ export default function ContactPage() {
         </div>
       </section>
 
+      <section className="bg-white py-20 md:py-28"><div className="px-6 md:px-20 lg:px-40 max-w-[1400px] mx-auto"><div className="max-w-3xl mx-auto space-y-4"><h2 className="text-3xl md:text-4xl font-black text-slate-900 mt-4 mb-6 leading-tight">What to Send Us</h2><p className="text-slate-600 leading-relaxed">Call 07883 546955, or send a WhatsApp message to the same number with:</p>
+<ul className="space-y-4 text-slate-600 leading-relaxed"><li><strong>Where you are:</strong> the road name or postcode, the nearest junction or a landmark, and which way you were heading.</li><li><strong>The vehicle:</strong> make, model and registration, and whether it&apos;s a car or a van (and any load on board).</li><li><strong>What&apos;s wrong:</strong> for example it won&apos;t start, it has accident damage or a wheel won&apos;t turn, and whether it can roll and steer.</li><li><strong>Where it needs to go:</strong> a garage, your home or another address.</li><li><strong>Photos:</strong> only if it&apos;s safe to take them.</li></ul></div></div></section>
+      <section className="bg-white py-20 md:py-28"><div className="px-6 md:px-20 lg:px-40 max-w-[1400px] mx-auto"><div className="max-w-3xl mx-auto space-y-4"><h2 className="text-3xl md:text-4xl font-black text-slate-900 mt-4 mb-6 leading-tight">What Happens Next</h2><p className="text-slate-600 leading-relaxed">Once we have your details, our team will call or message you back to confirm them and discuss availability and the recovery arrangements, including where the vehicle is going. If you&apos;ve had an accident, see <Link href="/services/accident-recovery" className="text-primary font-medium hover:underline">accident recovery</Link>; on a motorway, see <Link href="/services/motorway-breakdown-recovery" className="text-primary font-medium hover:underline">motorway breakdown recovery</Link>; for a planned move, see <Link href="/services/vehicle-transportation-delivery" className="text-primary font-medium hover:underline">vehicle transportation</Link>.</p></div></div></section>
       <ContactServiceArea />
       <ContactFAQ />
     </main>

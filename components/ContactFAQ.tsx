@@ -12,29 +12,53 @@ function WhatsAppIcon({ className }: { className?: string }) {
 
 export const faqs = [
   {
-    question: "How can I contact AHS Recovery?",
-    answer: `You can call AHS Recovery on ${siteConfig.phoneDisplay}. You can also contact us through WhatsApp or complete the recovery request form on this page.`,
+    "question": "How can I contact AHS Recovery?",
+    "answer": "You can call AHS Recovery on 07883 546955. You can also contact us through WhatsApp or complete the recovery request form on this page."
   },
   {
-    question: "What information do I need to request vehicle recovery?",
-    answer:
-      "Please provide your current location, vehicle make and model, vehicle registration if available, a description of the problem and your preferred recovery destination.",
+    "question": "What information do I need to request vehicle recovery?",
+    "answer": "Please provide your current location, vehicle make and model, vehicle registration if available, a description of the problem and your preferred recovery destination."
   },
   {
-    question: "Where is AHS Recovery based?",
-    answer: `AHS Recovery is based at ${siteConfig.fullAddress}.`,
+    "question": "Where is AHS Recovery based?",
+    "answer": "AHS Recovery is based at 203 Tiptree Cres, Ilford IG5 0ST, United Kingdom."
   },
   {
-    question: "Do you offer nationwide breakdown recovery?",
-    answer:
-      "Yes. We provide nationwide breakdown recovery and vehicle transportation across the UK, subject to vehicle condition, location and recovery requirements.",
+    "question": "Which areas do you cover?",
+    "answer": "We cover Ilford, Essex and surrounding areas within approximately 60 miles. Call or WhatsApp 07883 546955 with your location and we can confirm whether we can help."
   },
   {
-    question: "Can I book vehicle recovery through WhatsApp?",
-    answer:
-      "Yes. Complete our recovery request form or send us a WhatsApp message with your vehicle details and location. Our team can then discuss availability and recovery arrangements.",
+    "question": "Can I book vehicle recovery through WhatsApp?",
+    "answer": "Yes. Complete our recovery request form or send us a WhatsApp message with your vehicle details and location. Our team can then discuss availability and recovery arrangements."
   },
+  {
+    "question": "Do you recover vans as well as cars in Ilford?",
+    "answer": "Yes. We recover cars and suitable vans in Ilford and across Essex. When you get in touch, tell us the make and model and whether there's a load on board, so we can plan the right recovery."
+  },
+  {
+    "question": "I've broken down on a motorway. What should I do first?",
+    "answer": "Get yourself and any passengers somewhere safe, away from the traffic, before you call. The Highway Code breakdown rules (275 to 287) explain what to do. Then call 07883 546955 about motorway breakdown recovery."
+  },
+  {
+    "question": "Can I send photos of my vehicle?",
+    "answer": "Yes. If it is safe to take them, send photos of the vehicle and any damage on WhatsApp to 07883 546955. Never stand in the road or near moving traffic to take a photo."
+  },
+  {
+    "question": "Can I arrange a vehicle move for a later date?",
+    "answer": "Yes. If a vehicle needs moving to a garage, home or another address later, send us the details and the date you have in mind and we'll discuss availability. For longer journeys, see vehicle transportation."
+  }
 ]
+
+function linkedAnswer(answer: string) {
+  const links: Record<string, string> = {
+    "Highway Code breakdown rules (275 to 287)": "https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287",
+    "motorway breakdown recovery": "/services/motorway-breakdown-recovery",
+    "vehicle transportation": "/services/vehicle-transportation-delivery",
+  }
+  return answer.split(/(Highway Code breakdown rules \(275 to 287\)|motorway breakdown recovery|vehicle transportation)/g).map((part, index) =>
+    links[part] ? <Link key={index} href={links[part]} className="text-primary font-medium hover:underline" {...(links[part].startsWith("https:") ? { target: "_blank", rel: "noopener" } : {})}>{part}</Link> : part
+  )
+}
 
 export default function ContactFAQ() {
   return (
@@ -66,7 +90,7 @@ export default function ContactFAQ() {
                     destination.
                   </>
                 ) : (
-                  faq.answer
+                  linkedAnswer(faq.answer)
                 )}
               </p>
             </details>
@@ -77,7 +101,7 @@ export default function ContactFAQ() {
           <h3 className="text-slate-900 text-2xl md:text-3xl font-black mb-3">Need Vehicle Recovery? Contact Us Today</h3>
           <p className="text-slate-500 leading-relaxed mb-8">
             Whether you need breakdown recovery in {siteConfig.addressLocality}, car recovery across{" "}
-            {siteConfig.addressRegion} or nationwide vehicle transportation, AHS Recovery is here to discuss your
+            {siteConfig.addressRegion} or vehicle transportation, AHS Recovery is here to discuss your
             requirements.{" "}
             <Link href="/about" className="text-primary font-medium hover:underline">
               Learn more about us

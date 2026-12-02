@@ -18,19 +18,12 @@ export default function ContactServiceArea() {
               <Link href="/services/roadside-assistance" className="text-primary font-medium hover:underline">
                 roadside assistance
               </Link>{" "}
-              and recovery within around 60 miles, plus{" "}
-              <Link href="/services/breakdown-assistance" className="text-primary font-medium hover:underline">
-                nationwide breakdown recovery
-              </Link>{" "}
-              and{" "}
-              <Link href="/services/vehicle-transportation-delivery" className="text-primary font-medium hover:underline">
-                vehicle transportation
-              </Link>
+              and recovery within around 60 miles
               . See our full range of{" "}
               <Link href="/services" className="text-primary font-medium hover:underline">
                 recovery services
               </Link>
-              .
+              . For <Link href="/" className="text-primary font-medium hover:underline">car and van recovery in Ilford</Link>, call or WhatsApp 07883 546955.
             </p>
 
             <a

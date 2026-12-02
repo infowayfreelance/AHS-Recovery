@@ -41,7 +41,7 @@ export default function ContactHero() {
         </h1>
         <div className="text-slate-300 text-lg md:text-xl max-w-2xl leading-relaxed space-y-4">
           <p>
-            Need vehicle recovery in {siteConfig.location} or anywhere across the UK? Contact AHS Recovery for{" "}
+            Need vehicle recovery in Ilford, Essex and surrounding areas within approximately 60 miles? Contact AHS Recovery for{" "}
             <Link href="/services/breakdown-assistance" className="text-primary font-medium hover:underline">
               breakdown assistance
             </Link>
