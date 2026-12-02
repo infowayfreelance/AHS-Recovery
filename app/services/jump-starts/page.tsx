@@ -4,21 +4,21 @@ import { Phone, ChevronDown, Car, Truck, Search, ClipboardList, Wrench } from "l
 import { siteConfig } from "@/lib/site-config"
 import { buildMetadata } from "@/lib/seo"
 
-export const metadata = buildMetadata({
-  title: "12V & 24V Jump Start Service | AHS Recovery",
+export const metadata = { ...buildMetadata({
+  title: "12V & 24V Jump Starts in Ilford & Essex | AHS Recovery",
   description:
-    "Professional jump starts for suitable 12V and 24V vehicles with flat batteries. Call AHS Recovery on 07883 546955 for assistance.",
+    "Flat battery? Jump starts for suitable 12V cars and vans and 24V commercial vehicles across Ilford, Essex and nearby areas. Call 07883 546955.",
   path: "/services/jump-starts",
-  ogTitle: "12V & 24V Jump Start Services | AHS Recovery",
+  ogTitle: "12V & 24V Jump Starts in Ilford & Essex | AHS Recovery",
   ogDescription:
-    "Flat battery or car won't start? AHS Recovery provides professional 12V and 24V jump start assistance for suitable cars, vans and commercial vehicles.",
+    "Flat battery? Jump starts for suitable 12V cars and vans and 24V commercial vehicles across Ilford, Essex and nearby areas. Call 07883 546955.",
   ogImage: {
     url: `${siteConfig.siteUrl}/images/jump-starts-og-image.jpg`,
     width: 1200,
     height: 630,
     alt: "AHS Recovery technician jump-starting a car roadside beside the branded recovery van",
   },
-})
+}), title: { absolute: "12V & 24V Jump Starts in Ilford & Essex | AHS Recovery" } }
 
 const scenarios = [
   {
@@ -119,50 +119,85 @@ const relatedServices = [
 
 const faqs = [
   {
-    question: "Can you jump-start a car with a completely flat battery?",
-    answer:
-      "A car with a discharged battery may start with suitable jump start equipment. However, if the battery is damaged, severely deteriorated or has an internal fault, a jump start may not work or may be unsafe.",
+    "question": "Can you jump-start a car with a completely flat battery?",
+    "answer": "A car with a discharged battery may start with suitable jump start equipment. However, if the battery is damaged, severely deteriorated or has an internal fault, a jump start may not work or may be unsafe."
   },
   {
-    question: "Do you provide both 12V and 24V jump start services?",
-    answer:
-      "Yes. AHS Recovery provides 12V and 24V vehicle battery jump start assistance for suitable vehicles. The correct equipment depends on the vehicle's electrical system and battery condition.",
+    "question": "Do you provide both 12V and 24V jump start services?",
+    "answer": "Yes. AHS Recovery provides 12V and 24V vehicle battery jump start assistance for suitable vehicles. The correct equipment depends on the vehicle's electrical system and battery condition."
   },
   {
-    question: "Can you jump-start cars and vans?",
-    answer:
-      "Yes. Our car and van jump start service covers suitable petrol and diesel vehicles, including many cars, SUVs and light commercial vehicles. Larger commercial vehicles are assessed according to their electrical requirements.",
+    "question": "Can you jump-start cars and vans?",
+    "answer": "Yes. Our car and van jump start service covers suitable petrol and diesel vehicles, including many cars, SUVs and light commercial vehicles. Larger commercial vehicles are assessed according to their electrical requirements."
   },
   {
-    question: "What if my car still won't start after a jump start?",
-    answer:
-      "If your car battery boost does not resolve the problem, the fault may involve the battery, alternator, starter motor or another electrical component. Further diagnosis may be needed. If the vehicle cannot be driven safely, we can discuss breakdown recovery.",
+    "question": "What if my car still won't start after a jump start?",
+    "answer": "If your car battery boost does not resolve the problem, the fault may involve the battery, alternator, starter motor or another electrical component. Further diagnosis may be needed. If the vehicle cannot be driven safely, we can discuss breakdown recovery."
   },
   {
-    question: "Is jump-starting safe for modern vehicles?",
-    answer:
-      "Jump-starting can be safe when the correct equipment and manufacturer-approved procedure are used. Incorrect connections or unsuitable voltage can damage sensitive electronics. Some hybrid and electric vehicles have specific restrictions, so their manufacturer's instructions must be followed.",
+    "question": "Is jump-starting safe for modern vehicles?",
+    "answer": "Jump-starting can be safe when the correct equipment and manufacturer-approved procedure are used. Incorrect connections or unsuitable voltage can damage sensitive electronics. Some hybrid and electric vehicles have specific restrictions, so their manufacturer's instructions must be followed."
   },
   {
-    question: "Do you offer emergency mobile jump start assistance?",
-    answer:
-      "You can contact AHS Recovery to request emergency battery assistance when your vehicle won't start. Availability and recovery arrangements depend on your location, vehicle and circumstances.",
+    "question": "Do you offer emergency mobile jump start assistance?",
+    "answer": "You can contact AHS Recovery to request emergency battery assistance when your vehicle won't start. Availability and recovery arrangements depend on your location, vehicle and circumstances."
   },
+  {
+    "question": "How do I know if my vehicle is 12V or 24V?",
+    "answer": "Most cars and small vans are 12V. Some larger vans, trucks and commercial vehicles are 24V, often using two 12V batteries linked together. Check the vehicle handbook or the battery labels, and tell us the make and model when you call. Our guide to 12V vs 24V jump starts explains the difference."
+  },
+  {
+    "question": "Can you jump-start a battery that is cracked, leaking or swollen?",
+    "answer": "No, and you shouldn't try either. A damaged battery can be dangerous to connect. Keep away from it, tell us what you can see when you call, and we'll talk you through the options, which may mean vehicle recovery instead."
+  },
+  {
+    "question": "Should I get the battery tested after a jump start?",
+    "answer": "Yes. A jump start gets the engine running but doesn't fix a battery that can no longer hold its charge or a fault in the charging system. If the vehicle goes flat again, or a battery warning light comes on, have the battery and charging system checked before you rely on it."
+  },
+  {
+    "question": "My engine started but the battery warning light is on. What now?",
+    "answer": "That light can point to a charging problem rather than a flat battery. Avoid switching off far from home or a garage, and if the vehicle starts to lose power or the light stays on, stop somewhere safe and call 07883 546955 so we can discuss the next step, including towing to a garage."
+  },
+  {
+    "question": "Can you jump-start my vehicle at home or in a car park?",
+    "answer": "Often, yes, if we can reach the vehicle safely and work is allowed where it's parked. Tell us whether it's on a driveway, a street or in a car park, and mention barriers, permit-only areas or tight spaces when you call."
+  },
+  {
+    "question": "How much does a jump start cost?",
+    "answer": "It depends on the vehicle, where it is and when you need help. Call 07883 546955 with the details and we'll explain the price before anything is booked."
+  }
 ]
+
+function linkedAnswer(answer: string) {
+  const links: Record<string, string> = {
+    "12V vs 24V jump starts": "/blog/12v-vs-24v-jump-start",
+    "vehicle recovery": "/services/vehicle-recovery",
+    "towing": "/services/towing",
+  }
+  return answer.split(/(12V vs 24V jump starts|vehicle recovery|towing)/g).map((part, index) =>
+    links[part] ? <Link key={index} href={links[part]} className="text-primary font-medium hover:underline">{part}</Link> : part
+  )
+}
 
 export default function JumpStartsPage() {
   const serviceSchema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "12V & 24V Jump Start Services",
-    serviceType: "Vehicle Battery Jump Start Assistance",
-    provider: { "@id": `${siteConfig.siteUrl}/#business` },
-    url: `${siteConfig.siteUrl}/services/jump-starts`,
-    description:
-      "Professional 12V and 24V jump start assistance for suitable cars, vans and commercial vehicles with flat or discharged batteries.",
-    areaServed: siteConfig.localCoverageArea,
-    telephone: siteConfig.phoneTel,
-  }
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://ahsrecovery.co.uk/services/jump-starts#service",
+  "name": "12V & 24V Jump Start Services",
+  "serviceType": "Vehicle Battery Jump Start Assistance",
+  "description": "Jump start assistance for suitable 12V cars and vans and 24V commercial vehicles with flat or discharged batteries, at homes, streets, car parks and roadside locations where it is safe to work, with recovery options if the vehicle still won't start.",
+  "areaServed": [
+    {
+      "@type": "Place",
+      "name": "Ilford, Essex and surrounding areas within approximately 60 miles"
+    }
+  ],
+  "provider": {
+    "@id": "https://ahsrecovery.co.uk/#business"
+  },
+  "url": "https://ahsrecovery.co.uk/services/jump-starts"
+}
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -177,6 +212,7 @@ export default function JumpStartsPage() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": "https://ahsrecovery.co.uk/services/jump-starts#faq",
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
@@ -226,7 +262,7 @@ export default function JumpStartsPage() {
               <p>
                 Whether your battery has gone flat overnight, your vehicle has been parked for a long time, or
                 you&apos;re dealing with an unexpected starting problem, our mobile jump start service can help you
-                get moving again.
+                get moving again. AHS Recovery is based in Ilford, Essex, and helps drivers across Ilford, Essex and surrounding areas within approximately 60 miles.
               </p>
             </div>
 
@@ -307,6 +343,20 @@ export default function JumpStartsPage() {
         </div>
       </section>
 
+      <section className="bg-white py-20 md:py-28">
+        <div className="px-6 md:px-20 lg:px-40 max-w-[1400px] mx-auto">
+          <h2 className="text-3xl md:text-5xl font-black text-slate-900 mt-4 mb-4">Before You Call: Quick Checks That Help</h2>
+          <ul className="space-y-4 text-slate-600 text-base md:text-lg leading-relaxed">
+            <li><strong>What happens when you turn the key or press start?</strong> Dim or no dashboard lights, a clicking sound or a slow, struggling engine usually point to the battery. If everything lights up normally but nothing happens, the fault may be elsewhere.</li>
+            <li><strong>Can you see any damage?</strong> If the battery is cracked, leaking or swollen, don&apos;t touch it.</li>
+            <li><strong>Was anything left on?</strong> Lights, a charger or an interior light left on overnight is a common cause.</li>
+            <li><strong>Do you know the voltage?</strong> Most cars are 12V; some larger commercial vehicles are 24V. The handbook or the battery label will say.</li>
+            <li><strong>Where is the vehicle?</strong> A driveway, street, car park or roadside, and anything that affects access, such as a barrier.</li>
+          </ul>
+          <p className="text-slate-600 text-base md:text-lg leading-relaxed">Call 07883 546955 with these details, plus the make, model and your exact location.</p>
+        </div>
+      </section>
+
       {/* H2: Professional 12V & 24V Jump Start Assistance */}
       <section className="bg-navy-accent py-20 md:py-28">
         <div className="px-6 md:px-20 lg:px-40 max-w-[1400px] mx-auto">
@@ -318,6 +368,7 @@ export default function JumpStartsPage() {
             <p className="text-slate-400 text-base md:text-lg">
               Different vehicles use different electrical systems. AHS Recovery provides 12V battery jump start and
               24V jump start assistance for suitable vehicles, using equipment appropriate to their requirements.
+              Not sure which your vehicle uses? Our guide to <Link href="/blog/12v-vs-24v-jump-start" className="text-primary font-medium hover:underline">12V vs 24V jump starts</Link> explains the difference.
             </p>
           </div>
 
@@ -381,7 +432,7 @@ export default function JumpStartsPage() {
               <p className="text-slate-400 leading-relaxed">
                 Modern vehicles, including some hybrid and electric models, may have special jump-starting
                 instructions. Assistance is subject to the manufacturer&apos;s requirements and the vehicle&apos;s
-                condition. If a jump start is not appropriate, we can discuss other options, including{" "}
+                condition. If the battery case is cracked, leaking or swollen, don&apos;t try to jump-start it: tell us what you can see. If a jump start is not appropriate, we can discuss other options, including{" "}
                 <Link href="/services/breakdown-assistance" className="text-primary font-medium hover:underline">
                   breakdown recovery
                 </Link>
@@ -421,7 +472,7 @@ export default function JumpStartsPage() {
                       <Link href="/services/vehicle-recovery" className="text-primary font-semibold hover:underline">
                         vehicle recovery
                       </Link>{" "}
-                      or further mechanical assistance.
+                      or <Link href="/services/towing" className="text-primary font-semibold hover:underline">towing</Link> to a garage.
                     </>
                   ) : (
                     step.description
@@ -440,6 +491,19 @@ export default function JumpStartsPage() {
               Request Jump Start Assistance
             </a>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-20 md:py-28">
+        <div className="px-6 md:px-20 lg:px-40 max-w-[1400px] mx-auto">
+          <h2 className="text-3xl md:text-5xl font-black text-slate-900 mt-4 mb-4">After the Jump Start: What to Do Next</h2>
+          <ul className="space-y-4 text-slate-600 text-base md:text-lg leading-relaxed">
+            <li><strong>Keep the engine running</strong> and drive to where you need to be, or to a garage if the battery has gone flat before.</li>
+            <li><strong>Get the battery and charging system checked.</strong> A jump start doesn&apos;t fix a battery that can&apos;t hold its charge, or a fault that stops it charging.</li>
+            <li><strong>Watch for the battery warning light.</strong> If it comes on, or the vehicle starts to lose power, stop somewhere safe and call us.</li>
+            <li><strong>If it goes flat again,</strong> don&apos;t keep jump-starting it: that usually means something needs repairing or replacing.</li>
+          </ul>
+
         </div>
       </section>
 
@@ -499,6 +563,13 @@ export default function JumpStartsPage() {
             </p>
           </div>
 
+          <div className="max-w-3xl mx-auto space-y-4 mb-16">
+            <h2 className="text-3xl md:text-5xl font-black text-white mt-4 mb-4">When a Jump Start Isn&apos;t the Answer</h2>
+            <p className="text-slate-400 leading-relaxed">A jump start only helps when the battery is flat. It won&apos;t help when:</p>
+            <ul className="space-y-4 text-slate-400 leading-relaxed"><li>the battery is damaged, leaking or swollen,</li><li>the starter motor, alternator or another electrical part has failed,</li><li>the vehicle has a fuel or mechanical fault, or</li><li>the vehicle has been involved in a collision.</li></ul>
+            <p className="text-slate-400 leading-relaxed">In those cases we can arrange <Link href="/services/vehicle-recovery" className="text-primary font-medium hover:underline">vehicle recovery</Link> or <Link href="/services/towing" className="text-primary font-medium hover:underline">towing</Link> to a garage, home or other agreed destination. If you&apos;re stuck without breakdown cover, our guide on <Link href="/blog/broken-down-no-breakdown-cover" className="text-primary font-medium hover:underline">what to do when you&apos;ve broken down with no breakdown cover</Link> explains your options.</p>
+          </div>
+
           <div>
             <h3 className="text-center text-lg font-bold text-white mb-8">Related Recovery Services</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -543,7 +614,7 @@ export default function JumpStartsPage() {
                   <ChevronDown className="w-5 h-5 flex-shrink-0 text-primary transition-transform group-open:rotate-180" />
                 </summary>
                 <p className="text-slate-600 text-sm md:text-base leading-relaxed px-5 md:px-6 pb-4 md:pb-5">
-                  {faq.answer}
+                  {linkedAnswer(faq.answer)}
                 </p>
               </details>
             ))}
