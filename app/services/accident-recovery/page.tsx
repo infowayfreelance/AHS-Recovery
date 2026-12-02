@@ -19,21 +19,21 @@ import {
 import { siteConfig } from "@/lib/site-config"
 import { buildMetadata } from "@/lib/seo"
 
-export const metadata = buildMetadata({
-  title: "Professional Accident Recovery Service | AHS Recovery",
+export const metadata = { ...buildMetadata({
+  title: "Accident Recovery in Ilford & Essex | AHS Recovery",
   description:
-    "Accident recovery for damaged cars and vans. Call AHS Recovery on 07883 546955 for careful vehicle collection and transportation.",
+    "Accident-damaged car or van? AHS Recovery collects suitable vehicles across Ilford, Essex and nearby areas, once the scene is safe. Call 07883 546955.",
   path: "/services/accident-recovery",
   ogTitle: "Accident Recovery Ilford & Essex | AHS Recovery",
   ogDescription:
-    "Need accident recovery in Ilford or Essex? AHS Recovery provides careful collection and transportation for accident-damaged cars and vans.",
+    "Accident-damaged car or van? AHS Recovery collects suitable vehicles across Ilford, Essex and nearby areas, once the scene is safe. Call 07883 546955.",
   ogImage: {
     url: `${siteConfig.siteUrl}/images/accident-recovery-og-image.jpg`,
     width: 1200,
     height: 630,
     alt: "AHS Recovery flatbed loading an accident-damaged van outside the workshop in Ilford",
   },
-})
+}), title: { absolute: "Accident Recovery in Ilford & Essex | AHS Recovery" } }
 
 const safetySteps = [
   {
@@ -50,7 +50,7 @@ const safetySteps = [
   },
   {
     title: "Follow Official Instructions",
-    description: "Follow instructions from police, emergency services or road authorities. Do not move the vehicle if its removal has not been authorised.",
+    description: "Follow instructions from police, emergency services or road authorities. Do not move the vehicle if its removal has not been authorised. If details can't be swapped at the scene, see Your Legal Duties After a Collision below.",
   },
   {
     title: "Arrange Accident Recovery",
@@ -250,43 +250,105 @@ const relatedServices = [
 
 const faqs = [
   {
-    question: "When should an accident-damaged vehicle be recovered?",
-    answer: "A vehicle should be recovered if damage to its wheels, steering, suspension, brakes, bodywork or mechanical systems makes it unsafe to drive.",
+    "question": "When should an accident-damaged vehicle be recovered?",
+    "answer": "A vehicle should be recovered if damage to its wheels, steering, suspension, brakes, bodywork or mechanical systems makes it unsafe to drive."
   },
   {
-    question: "Can you recover a car that will not start after an accident?",
-    answer: "Yes. We can assist with many non-running accident-damaged vehicles once the scene is safe and suitable recovery access is available.",
+    "question": "Can you recover a car that will not start after an accident?",
+    "answer": "Yes. We can assist with many non-running accident-damaged vehicles once the scene is safe and suitable recovery access is available."
   },
   {
-    question: "Can you recover a vehicle with damaged or locked wheels?",
-    answer: "Many vehicles with damaged or locked wheels can be recovered using suitable equipment. The recovery method depends on the vehicle's condition and accessibility.",
+    "question": "Can you recover a vehicle with damaged or locked wheels?",
+    "answer": "Many vehicles with damaged or locked wheels can be recovered using suitable equipment. The recovery method depends on the vehicle's condition and accessibility."
   },
   {
-    question: "Can you move a vehicle before the police finish at the accident scene?",
-    answer: "No. Vehicle removal must wait until police, emergency services or relevant authorities have permitted it, where their clearance is required.",
+    "question": "Can you move a vehicle before the police finish at the accident scene?",
+    "answer": "No. Vehicle removal must wait until police, emergency services or relevant authorities have permitted it, where their clearance is required."
   },
   {
-    question: "Where can you transport my accident-damaged vehicle?",
-    answer: "We can arrange transportation to an agreed garage, repair centre, storage facility, home or another suitable destination.",
+    "question": "Where can you transport my accident-damaged vehicle?",
+    "answer": "We can arrange transportation to an agreed garage, repair centre, storage facility, home or another suitable destination."
   },
   {
-    question: "What is the difference between accident recovery and specialist accident recovery?",
-    answer: "Standard accident recovery covers suitable damaged cars and vans that can be collected using normal recovery procedures. Specialist accident recovery is intended for more complex situations involving severe damage, overturned vehicles or difficult extraction.",
+    "question": "What is the difference between accident recovery and specialist accident recovery?",
+    "answer": "Standard accident recovery covers suitable damaged cars and vans that can be collected using normal recovery procedures. Specialist accident recovery is intended for more complex situations involving severe damage, overturned vehicles or difficult extraction."
   },
+  {
+    "question": "Do I have to report the accident to the police?",
+    "answer": "If you didn't give your name and address at the scene, the Highway Code says you must report the collision to the police as soon as reasonably practicable, and in any case within 24 hours. If someone was injured and you didn't show your insurance certificate at the time, you must also report it within 24 hours. See rules 286 and 287 of the Highway Code."
+  },
+  {
+    "question": "What should I tell you when I call?",
+    "answer": "Your exact location, the vehicle make and model, the damage you can see, whether it can roll and steer, and where you want it taken. Photos help, but only take them when it is safe."
+  },
+  {
+    "question": "Can you recover a van after an accident?",
+    "answer": "Yes, for suitable vans. Tell us the make, model and any load on board, and we'll check how it can be recovered. A badly damaged or overturned vehicle may need specialist accident recovery."
+  },
+  {
+    "question": "What if the police have already moved my vehicle?",
+    "answer": "Contact the police force that dealt with the accident to find out where the vehicle is and how to get it released. Once it's released, call 07883 546955 if you need it moved to a garage, home or another address."
+  },
+  {
+    "question": "Should I speak to my insurer before choosing where the vehicle goes?",
+    "answer": "If you're making a claim, it's worth checking first. Some insurers want the vehicle taken to a particular repairer. Tell us the destination once you know it."
+  },
+  {
+    "question": "Is accident recovery the same as RTC recovery?",
+    "answer": "Not quite. RTC recovery is for active road traffic collision scenes, multiple vehicles or more complex incidents. Our guide to RTC recovery vs accident recovery explains the difference."
+  },
+  {
+    "question": "Which areas do you cover for accident recovery?",
+    "answer": "Ilford, Essex and surrounding areas within approximately 60 miles. We also offer vehicle transportation within that area."
+  }
 ]
+
+function linkedAnswer(answer: string) {
+  const links: Record<string, string> = {
+    "rules 286 and 287 of the Highway Code": "https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287",
+    "specialist accident recovery": "/services/specialist-accident-recovery",
+    "RTC recovery vs accident recovery": "/blog/rtc-recovery-vs-accident-recovery",
+    "RTC recovery": "/services/rtc-recovery",
+    "vehicle transportation": "/services/vehicle-transportation-delivery",
+  }
+  return answer.split(/(rules 286 and 287 of the Highway Code|specialist accident recovery|RTC recovery vs accident recovery|RTC recovery|vehicle transportation)/g).map((part, index) =>
+    links[part] ? <Link key={index} href={links[part]} className="text-primary font-medium hover:underline" {...(links[part].startsWith("https:") ? { target: "_blank", rel: "noopener" } : {})}>{part}</Link> : part
+  )
+}
 
 export default function AccidentRecoveryPage() {
   const serviceSchema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "Accident Recovery",
-    serviceType: "Accident Vehicle Recovery",
-    provider: { "@id": `${siteConfig.siteUrl}/#business` },
-    url: `${siteConfig.siteUrl}/services/accident-recovery`,
-    description:
-      "Accident recovery and transportation for damaged, non-running cars and vans in Ilford, Essex and surrounding areas.",
-    areaServed: "Ilford, Essex and surrounding areas within approximately 60 miles.",
-  }
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://ahsrecovery.co.uk/services/accident-recovery#service",
+  "name": "Accident Recovery",
+  "serviceType": "Accident Vehicle Recovery",
+  "provider": {
+    "@id": "https://ahsrecovery.co.uk/#business"
+  },
+  "url": "https://ahsrecovery.co.uk/services/accident-recovery",
+  "description": "Accident recovery and transportation for suitable damaged, non-running cars and vans in Ilford, Essex and surrounding areas, once the scene is safe and removal is permitted.",
+  "areaServed": {
+    "@type": "GeoCircle",
+    "geoMidpoint": {
+      "@type": "GeoCoordinates",
+      "addressLocality": "Ilford, Essex"
+    },
+    "geoRadius": "96560"
+  },
+  "isRelatedTo": [
+    {
+      "@type": "Service",
+      "name": "RTC Recovery",
+      "url": "https://ahsrecovery.co.uk/services/rtc-recovery"
+    },
+    {
+      "@type": "Service",
+      "name": "Specialist Accident Recovery",
+      "url": "https://ahsrecovery.co.uk/services/specialist-accident-recovery"
+    }
+  ]
+}
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -306,6 +368,7 @@ export default function AccidentRecoveryPage() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": "https://ahsrecovery.co.uk/services/accident-recovery#faq",
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
@@ -352,10 +415,10 @@ export default function AccidentRecoveryPage() {
                 condition before arranging safe recovery.
               </p>
               <p>
-                Based in {siteConfig.location}, we provide local vehicle recovery within approximately 60 miles,
+                Based in {siteConfig.location}, we cover Ilford, Essex and surrounding areas within approximately 60 miles,
                 alongside{" "}
                 <Link href="/services/breakdown-assistance" className="text-primary font-medium hover:underline">
-                  nationwide breakdown recovery
+                  breakdown recovery
                 </Link>{" "}
                 and{" "}
                 <Link
@@ -526,6 +589,35 @@ export default function AccidentRecoveryPage() {
         </div>
       </section>
 
+      <section className="bg-white py-20 md:py-28">
+        <div className="px-6 md:px-20 lg:px-40 max-w-[1400px] mx-auto">
+          <div className="max-w-3xl mx-auto space-y-4">
+            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mt-4 mb-4">Your Legal Duties After a Collision</h2>
+            <p className="text-slate-600 text-base md:text-lg leading-relaxed">If a collision causes damage or injury to another person, vehicle, animal or property, the Highway Code says you must stop. Give your name and address, the vehicle owner&apos;s name and address and the registration number to anyone who reasonably needs them.</p>
+            <p className="text-slate-600 text-base md:text-lg leading-relaxed">If you don&apos;t give your name and address at the scene, you must report the collision to the police as soon as reasonably practicable, and in any case within 24 hours. If someone is injured and you don&apos;t show your insurance certificate at the time, you must also report it to the police within 24 hours. Source: <Link href="https://www.gov.uk/guidance/the-highway-code/breakdowns-and-incidents-274-to-287" className="text-primary font-medium hover:underline" target="_blank" rel="noopener">Highway Code rules 286 and 287</Link>.</p>
+            <p className="text-slate-600 text-base md:text-lg leading-relaxed">Once your duties are done and the scene is safe, call 07883 546955 to arrange recovery.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-20 md:py-28">
+        <div className="px-6 md:px-20 lg:px-40 max-w-[1400px] mx-auto">
+          <div className="max-w-3xl mx-auto space-y-4">
+            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mt-4 mb-4">If the Police Have Already Moved Your Vehicle</h2>
+            <p className="text-slate-600 text-base md:text-lg leading-relaxed">Sometimes the police arrange for a vehicle to be removed from the scene. Contact the police force that dealt with the accident to find out where it is and how to get it released. Once it&apos;s released, we can move it to your garage, home or another agreed address.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-20 md:py-28">
+        <div className="px-6 md:px-20 lg:px-40 max-w-[1400px] mx-auto">
+          <div className="max-w-3xl mx-auto space-y-4">
+            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mt-4 mb-4">Choosing Where Your Vehicle Goes</h2>
+            <p className="text-slate-600 text-base md:text-lg leading-relaxed">You decide where the vehicle is taken: a garage, repair centre, storage facility, your home or another address. If you&apos;re making an insurance claim, check with your insurer first, as some want the vehicle taken to a particular repairer. Tell us the destination when you call, and see <Link href="/services/vehicle-transportation-delivery" className="text-primary font-medium hover:underline">vehicle transportation</Link> for longer journeys.</p>
+          </div>
+        </div>
+      </section>
+
       {/* 5. Safe and Reliable Accident Recovery */}
       <section className="bg-white py-20 md:py-28">
         <div className="px-6 md:px-20 lg:px-40 max-w-[1400px] mx-auto">
@@ -583,7 +675,7 @@ export default function AccidentRecoveryPage() {
               <Link href="/services" className="text-primary font-medium hover:underline">
                 recovery service
               </Link>{" "}
-              may be more suitable.
+              may be more suitable. Not sure which one fits? Read our guide to <Link href="/blog/rtc-recovery-vs-accident-recovery" className="text-primary font-medium hover:underline">RTC recovery vs accident recovery</Link>.
             </p>
             <div className="space-y-5">
               {relatedServices.map((related) => (
@@ -635,7 +727,7 @@ export default function AccidentRecoveryPage() {
                       difficult extraction.
                     </>
                   ) : (
-                    faq.answer
+                    linkedAnswer(faq.answer)
                   )}
                 </p>
               </details>
