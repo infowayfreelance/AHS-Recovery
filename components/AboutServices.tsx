@@ -103,6 +103,8 @@ export default function AboutServices() {
           </div>
         </div>
 
+        <p className="text-slate-600 leading-relaxed">We also offer <Link href="/services/towing" className="text-primary font-medium hover:underline">towing</Link>, <Link href="/services/jump-starts" className="text-primary font-medium hover:underline">jump starts</Link>, <Link href="/services/winch-out-recovery" className="text-primary font-medium hover:underline">winch-out recovery</Link>, <Link href="/services/4x4-off-road-recovery" className="text-primary font-medium hover:underline">4x4 and off-road recovery</Link>, <Link href="/services/rtc-recovery" className="text-primary font-medium hover:underline">RTC recovery</Link> and <Link href="/services/plant-haulage" className="text-primary font-medium hover:underline">plant haulage</Link>.</p>
+
         <div className="text-center mt-12">
           <Link
             href="/services"
