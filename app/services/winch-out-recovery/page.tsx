@@ -358,7 +358,7 @@ export default function WinchOutRecoveryPage() {
 
             <p className="text-slate-300 text-base md:text-lg max-w-2xl leading-relaxed">
               Is your car, van or 4x4 stuck in mud, a ditch, field, verge or another difficult position in or
-              around Ilford? AHS Recovery provides specialist winch recovery across Ilford, Essex and East London,
+              around Ilford? AHS Recovery provides specialist winch recovery and stuck car recovery across Ilford, Essex and East London,
               using a controlled approach based on the vehicle&apos;s position, condition, ground stability and
               available access.
             </p>
